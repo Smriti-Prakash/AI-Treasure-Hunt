@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Treasure Hunt: Rational Agent Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <h1>AI Treasure Hunt</h1>
+      <p>Rational Agent Simulation in a Grid World</p>
+    </header>
+
+    <main class="layout">
+      <section class="board-section">
+        <div class="board-header">
+          <h2>Grid World</h2>
+          <div class="mode-chip" id="modeChip">Mode: AI</div>
+        </div>
+        <div id="grid" class="grid" aria-label="Treasure hunt grid"></div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="panel-card">
+          <h3>Game Controls</h3>
+
+          <label for="modeSelect">Mode</label>
+          <select id="modeSelect">
+            <option value="ai">AI Mode</option>
+            <option value="manual">Manual Mode</option>
+            <option value="race">Race Mode</option>
+          </select>
+
+          <div id="raceControls" class="race-controls hidden">
+            <label for="raceAlgorithmA">Race Algorithm A</label>
+            <select id="raceAlgorithmA">
+              <option value="astar">A* Search</option>
+              <option value="bfs">Breadth-First Search</option>
+              <option value="greedy">Greedy Best-First Search</option>
+            </select>
+
+            <label for="raceAlgorithmB">Race Algorithm B</label>
+            <select id="raceAlgorithmB">
+              <option value="bfs">Breadth-First Search</option>
+              <option value="astar">A* Search</option>
+              <option value="greedy">Greedy Best-First Search</option>
+            </select>
+          </div>
+
+          <div id="singleAlgorithmControl">
+            <label for="algorithmSelect">Pathfinding Algorithm</label>
+            <select id="algorithmSelect">
+              <option value="astar">A* Search</option>
+              <option value="bfs">Breadth-First Search</option>
+              <option value="greedy">Greedy Best-First Search</option>
+            </select>
+          </div>
+
+          <label for="toolSelect">Grid Edit Tool</label>
+          <select id="toolSelect">
+            <option value="obstacle">Place Obstacle</option>
+            <option value="trap">Place Trap</option>
+            <option value="treasure">Set Treasure</option>
+            <option value="start">Set Agent Start</option>
+            <option value="erase">Erase Cell</option>
+          </select>
+
+          <label for="speedRange">Animation Speed</label>
+          <input id="speedRange" type="range" min="40" max="350" value="130" />
+          <div class="range-labels">
+            <span>Fast</span>
+            <span>Slow</span>
+          </div>
+
+          <div class="button-row">
+            <button id="startBtn" class="btn primary">Start Simulation</button>
+            <button id="randomBtn" class="btn">Generate Random Map</button>
+            <button id="resetBtn" class="btn danger">Reset Grid</button>
+            <button id="themeBtn" class="btn">Toggle Theme</button>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <h3>Performance Metrics</h3>
+          <div class="metrics">
+            <div><span>Algorithm</span><strong id="metricAlgorithm">-</strong></div>
+            <div><span>Steps</span><strong id="metricSteps">0</strong></div>
+            <div><span>Path Cost</span><strong id="metricCost">0</strong></div>
+            <div><span>Time Taken</span><strong id="metricTime">0 ms</strong></div>
+          </div>
+          <p id="statusText" class="status">Edit the grid and start the simulation.</p>
+        </section>
+
+        <section id="racePanel" class="panel-card hidden">
+          <h3>Race Metrics</h3>
+          <div class="metrics">
+            <div><span>Algorithm A</span><strong id="raceAlgoA">-</strong></div>
+            <div><span>A Steps / Cost</span><strong id="raceStatsA">0 / 0</strong></div>
+            <div><span>A Time</span><strong id="raceTimeA">0 ms</strong></div>
+            <div><span>Algorithm B</span><strong id="raceAlgoB">-</strong></div>
+            <div><span>B Steps / Cost</span><strong id="raceStatsB">0 / 0</strong></div>
+            <div><span>B Time</span><strong id="raceTimeB">0 ms</strong></div>
+            <div><span>Winner</span><strong id="raceWinner">-</strong></div>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <h3>Legend</h3>
+          <div class="legend">
+            <div><span class="swatch empty"></span>Empty</div>
+            <div><span class="swatch obstacle"></span>Obstacle (blocked)</div>
+            <div><span class="swatch trap"></span>Trap (high cost)</div>
+            <div><span class="swatch treasure"></span>Treasure</div>
+            <div><span class="swatch start"></span>Agent Start</div>
+            <div><span class="swatch explored"></span>Explored Node</div>
+            <div><span class="swatch path"></span>Final Path</div>
+            <div><span class="swatch race-a"></span>Race A Overlay</div>
+            <div><span class="swatch race-b"></span>Race B Overlay</div>
+          </div>
+          <p class="hint">Manual Mode: use arrow keys (or WASD) to move the agent.</p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
